@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Causal ML Policy Simulator</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; margin: 0; background: #f8fafc; color: #172033; }
+    main { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font-size: 42px; margin-bottom: 8px; }
+    .lede { color: #405066; font-size: 18px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 28px 0; }
+    .metric { background: white; border: 1px solid #dfe6ef; border-radius: 8px; padding: 18px; }
+    .metric strong { display: block; font-size: 26px; color: #b45309; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e6ebf2; text-align: left; }
+    th { background: #fff7ed; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Causal ML Policy Simulator</h1>
+  <p class="lede">A treatment-effect audit on the Lalonde job-training dataset. The report separates naive association from covariate-adjusted estimation and exposes balance issues before policy simulation.</p>
+  <section class="grid">
+    <div class="metric"><span>Rows</span><strong>614</strong></div>
+    <div class="metric"><span>Treated</span><strong>185</strong></div>
+    <div class="metric"><span>Naive ATE</span><strong>-635.03</strong></div>
+    <div class="metric"><span>Adjusted effect</span><strong>1548.24</strong></div>
+  </section>
+  <h2>Covariate Balance</h2>
+  <table><thead><tr><th>covariate</th><th>smd</th></tr></thead><tbody><tr><td>age</td><td>-0.242</td></tr><tr><td>educ</td><td>0.045</td></tr><tr><td>black</td><td>1.668</td></tr><tr><td>hispan</td><td>-0.277</td></tr><tr><td>married</td><td>-0.719</td></tr><tr><td>nodegree</td><td>0.235</td></tr><tr><td>re74</td><td>-0.596</td></tr><tr><td>re75</td><td>-0.287</td></tr></tbody></table>
+  <h2>Interpretation</h2>
+  <p>The adjusted treatment coefficient is the estimated earnings change after controlling for observed pre-treatment covariates. The next version should add propensity scores, doubly robust estimation, and sensitivity analysis.</p>
+</main>
+</body>
+</html>

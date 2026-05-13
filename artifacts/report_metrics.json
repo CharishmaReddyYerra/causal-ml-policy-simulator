@@ -1,0 +1,44 @@
+{
+  "dataset_url": "https://raw.githubusercontent.com/robjellis/lalonde/master/lalonde_data.csv",
+  "rows": 614,
+  "treated_rows": 185,
+  "control_rows": 429,
+  "mean_outcome_treated": 6349.14,
+  "mean_outcome_control": 6984.17,
+  "naive_ate": -635.03,
+  "adjusted_ols_treatment_effect": 1548.24,
+  "balance": [
+    {
+      "covariate": "age",
+      "smd": -0.242
+    },
+    {
+      "covariate": "educ",
+      "smd": 0.045
+    },
+    {
+      "covariate": "black",
+      "smd": 1.668
+    },
+    {
+      "covariate": "hispan",
+      "smd": -0.277
+    },
+    {
+      "covariate": "married",
+      "smd": -0.719
+    },
+    {
+      "covariate": "nodegree",
+      "smd": 0.235
+    },
+    {
+      "covariate": "re74",
+      "smd": -0.596
+    },
+    {
+      "covariate": "re75",
+      "smd": -0.287
+    }
+  ]
+}
